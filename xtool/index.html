@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xtool setup checklist: Windows → iPhone · DavyLabs</title>
+<meta name="description" content="Build and run your first iPhone app from a Windows PC with xtool, in 10 steps.">
+<meta property="og:title" content="xtool setup checklist: Windows → iPhone">
+<meta property="og:description" content="10 steps, exact commands. No Mac needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#050506;--card:#0d0e11;--card2:#1b1d22;--line:#3a3f47;--white:#f2f4f7;--mid:#a3a9b3;--grad:linear-gradient(225deg,#C8CDD5 0%,#3A3F47 100%)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+  body{background-image:linear-gradient(rgba(58,63,71,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(58,63,71,.16) 1px,transparent 1px);background-size:64px 64px}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
+  header img{height:28px}
+  header a{color:var(--mid);text-decoration:none;font-size:14px}
+  h1{font-weight:800;font-size:clamp(34px,7vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+  h1 .acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--mid);font-size:18px;margin:0 0 28px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+  .pill{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+  .btn{display:inline-block;border:1px solid var(--line);background:var(--white);color:#050506;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none;font-size:15px}
+  .card{background:linear-gradient(180deg,#14161a 0%,var(--card) 100%);border:1px solid var(--line);border-radius:20px;padding:24px;margin:0 0 16px;box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+  h2{font-weight:800;font-size:24px;margin:48px 0 16px}
+  ul{padding-left:20px;margin:0}
+  li{margin:6px 0}
+  .step{display:flex;gap:16px}
+  .num{flex:0 0 40px;height:40px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800}
+  .step h3{margin:6px 0 6px;font-size:18px;font-weight:800}
+  .step p{margin:0 0 8px;color:#d0d4da}
+  a{color:var(--white)}
+  code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  .code{position:relative;background:#08090b;border:1px solid var(--line);border-radius:12px;margin:10px 0 4px;overflow:auto}
+  .code pre{margin:0;padding:16px 56px 16px 16px;font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.6;color:#e6e9ee}
+  .copy{position:absolute;top:8px;right:8px;background:var(--card2);color:var(--white);border:1px solid var(--line);border-radius:8px;font:600 12px Inter,sans-serif;padding:6px 10px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mid);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .note{color:var(--mid);font-size:14px}
+  footer{margin-top:56px;color:var(--mid);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  footer img{height:22px}
+  @media print{@page{size:A4;margin:12mm}html,body{background:#fff;color:#111}.wrap{padding:0}.card{background:#fff;box-shadow:none;border-color:#ccc;break-inside:avoid}h2{break-after:avoid;margin-top:28px}.step>div:last-child{min-width:0;flex:1}.code{background:#f5f5f5;border-color:#ccc;overflow:visible}.code pre{color:#111;padding:12px 14px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}code{background:#f0f0f0;color:#111;border-color:#ccc}.copy,.btn,header a{display:none}h1 .acc{color:#111;-webkit-text-fill-color:#111}.step p,.lead,.note,th{color:#333}.pill,.num{background:#f0f0f0;color:#111;border-color:#ccc}a{color:#111}footer img,header img{filter:invert(1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../"><img src="../assets/DavyLabs-horizontal-dark.svg" alt="DavyLabs"></a>
+    <a href="https://instagram.com/davy.labs">@davy.labs</a>
+  </header>
+
+  <h1>iPhone apps.<br><span class="acc">No Mac.</span></h1>
+  <p class="lead">Build and run your first iPhone app from a Windows PC with xtool, in 10 steps. You do download Xcode once, but you never open it.</p>
+  <div class="pills"><span class="pill">Windows → WSL → iPhone</span><span class="pill">Free &amp; open source</span><span class="pill">10 steps</span></div>
+  <a class="btn" href="xtool-setup-checklist.pdf" download>Download the PDF</a>
+
+  <h2>What you need</h2>
+  <div class="card"><ul>
+    <li>A Windows PC that can run WSL (Windows Subsystem for Linux)</li>
+    <li>An iPhone and its USB cable</li>
+    <li>An Apple ID (to download Xcode.xip and to sign your app)</li>
+    <li>Optional: the paid Apple Developer Program ($99/yr). Without it, xtool signs in with your password (see Login modes)</li>
+  </ul></div>
+
+  <h2>Steps</h2>
+  <div class="card step"><div class="num">1</div><div><h3>Install WSL</h3><p>Follow Microsoft's <a href="https://learn.microsoft.com/en-us/windows/wsl/install">WSL install guide</a>. Every command below runs inside your WSL (Linux) terminal.</p></div></div>
+  <div class="card step"><div class="num">2</div><div><h3>Set up USB passthrough</h3><p>Install <a href="https://learn.microsoft.com/en-us/windows/wsl/connect-usb">USBIPD</a> so your iPhone can connect to WSL.</p></div></div>
+  <div class="card step"><div class="num">3</div><div><h3>Install Swift 6.4</h3><p>Get the toolchain for your distro from <a href="https://swift.org/install/linux">swift.org/install/linux</a>, then check it:</p>
+    <div class="code"><button class="copy">Copy</button><pre>swift --version
+# Swift version 6.4 (swift-6.4-RELEASE)</pre></div></div></div>
+  <div class="card step"><div class="num">4</div><div><h3>Install usbmuxd</h3><p>Check with <code>usbmuxd --help</code>. If it says "command not found" (Ubuntu/Debian):</p>
+    <div class="code"><button class="copy">Copy</button><pre>sudo apt-get install usbmuxd</pre></div></div></div>
+  <div class="card step"><div class="num">5</div><div><h3>Download Xcode.xip</h3><p>In a browser (not curl), from <a href="https://developer.apple.com/download/all/?q=Xcode">developer.apple.com/download/all</a>. Sign in with your Apple ID, accept the license, get the Xcode version the <a href="https://github.com/xtool-org/xtool/blob/main/Documentation/xtool.docc/Installation-Linux.md">install guide</a> names, and note where it saved. You never open it: xtool only reads it.</p></div></div>
+  <div class="card step"><div class="num">6</div><div><h3>Install xtool</h3>
+    <div class="code"><button class="copy">Copy</button><pre>curl -fL \
+  "https://github.com/xtool-org/xtool/releases/latest/download/xtool-$(uname -m).AppImage" \
+  -o xtool
+chmod +x xtool
+sudo mv xtool /usr/local/bin/
+xtool --help</pre></div></div></div>
+  <div class="card step"><div class="num">7</div><div><h3>Run <code>xtool setup</code></h3><p>Pick a login mode (below), then give it the path to your Xcode.xip (for example <code>~/Downloads/Xcode_27.0.xip</code>). It builds the iOS SDK from it. Check with <code>swift sdk list</code>: it should list <code>darwin</code>.</p></div></div>
+  <div class="card step"><div class="num">8</div><div><h3>Connect your iPhone</h3><p>Plug it in, attach it to WSL with USBIPD, and tap Trust on the phone.</p></div></div>
+  <div class="card step"><div class="num">9</div><div><h3>Create an app</h3>
+    <div class="code"><button class="copy">Copy</button><pre>xtool new Hello
+cd Hello</pre></div></div></div>
+  <div class="card step"><div class="num">10</div><div><h3>Run it</h3><p><code>xtool dev</code> builds, signs and installs the app on your iPhone.</p>
+    <div class="code"><button class="copy">Copy</button><pre>xtool dev</pre></div></div></div>
+
+  <h2>Login modes</h2>
+  <div class="card"><table>
+    <tr><th>Mode</th><th>Needs</th><th>Notes</th></tr>
+    <tr><td><b>API Key</b></td><td>Paid Apple Developer Program ($99/yr) and a Team Key with the App Manager role</td><td>Recommended. Uses Apple's public App Store Connect API</td></tr>
+    <tr><td><b>Password</b></td><td>Any Apple ID</td><td>Uses private Apple APIs. The docs: "you may want to create a throwaway Apple ID to be extra cautious"</td></tr>
+  </table></div>
+
+  <h2>Good to know</h2>
+  <div class="card"><ul>
+    <li>You still need Apple's Xcode.xip download; xtool builds the iOS SDK from it.</li>
+    <li>This installs apps on your own iPhone. App Store submission from Windows isn't covered here.</li>
+    <li>Error <code>AFCClient.Error.muxError</code> on Windows: the <a href="https://github.com/xtool-org/xtool/blob/main/Documentation/xtool.docc/Installation-Linux.md">install guide</a> links a workaround that relays the connection through iTunes.</li>
+  </ul></div>
+
+  <p class="note">Sources: <a href="https://github.com/xtool-org/xtool">xtool on GitHub</a> · <a href="https://github.com/xtool-org/xtool/blob/main/Documentation/xtool.docc/Installation-Linux.md">Installation guide</a> · <a href="https://xtool.sh/tutorials/xtooldocs/first-app">First-app tutorial</a>. xtool is made by Kabir Oberai and contributors; DavyLabs isn't affiliated.</p>
+
+  <footer>
+    <img src="../assets/DavyLabs-horizontal-dark.svg" alt="DavyLabs">
+    <span>More builds like this: <a href="https://instagram.com/davy.labs">@davy.labs</a></span>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.nextElementSibling.innerText;
+  navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)});
+}));
+</script>
+</body>
+</html>
